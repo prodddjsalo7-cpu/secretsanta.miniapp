@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мої побажання</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 16px; font-family: -apple-system, system-ui, sans-serif;
+         background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #111); }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: var(--tg-theme-hint-color, #666); margin: 0 0 12px; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 140px; padding: 12px; font-size: 16px;
+             border-radius: 12px; border: 1px solid var(--tg-theme-hint-color, #ccc);
+             background: var(--tg-theme-secondary-bg-color, #f4f4f5); color: inherit; }
+  button { width: 100%; margin-top: 12px; padding: 14px; font-size: 16px; border: 0; border-radius: 12px;
+           background: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #fff); }
+  #hello { font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>🎁 Мої побажання</h1>
+  <p id="hello"></p>
+  <p>Що любиш, чого не треба, розмір, смаки. Це підставлятиметься в ігри однією кнопкою.</p>
+  <textarea id="wish" maxlength="300" placeholder="Наприклад: люблю чай і книжки, без парфумів"></textarea>
+  <button id="save">Зберегти</button>
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+  const user = tg.initDataUnsafe && tg.initDataUnsafe.user;   // лише для привітання; довіряти цьому на сервері не можна
+  document.getElementById('hello').textContent = user ? 'Привіт, ' + user.first_name + '!' : '';
+  document.getElementById('save').addEventListener('click', () => {
+    const wish = document.getElementById('wish').value.trim();
+    if (!wish) { tg.showAlert('Напишіть побажання'); return; }
+    tg.sendData(JSON.stringify({ wish }));                      // бот отримає це як web_app_data, вікно закриється
+  });
+</script>
+</body>
+</html>
